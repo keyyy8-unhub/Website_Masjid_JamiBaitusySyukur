@@ -16,9 +16,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initPrayerCountdown();
 });
 
-/* ================================================================
-   1. IMPLEMENTASI HERO SLIDER
-   ================================================================ */
+/* Hero Slider beranda*/
 function initHeroSlider() {
     const heroSlider = document.getElementById('beranda');
     const prevBtn = document.getElementById('prevBtn');
@@ -27,10 +25,11 @@ function initHeroSlider() {
 
     if (!heroSlider) return;
 
+    // 1. UBAH DAFTAR FOTO KE FOTO ASLI MASJID
     const sliderImages = [
-        'foto_fasilitas/Contoh_masjid.jpg',
-        'foto_fasilitas/Contoh_masjid2.jpg',
-        'foto_fasilitas/Contoh_masjid3.jpg'
+        'Foto_FasilitasMasjid/Masjid_View.jpeg',
+        'Foto_FasilitasMasjid/Masjid_View2.jpeg',
+        'Foto_FasilitasMasjid/Masjid_View3.jpeg'
     ];
 
     let currentSlide = 0;
@@ -45,8 +44,15 @@ function initHeroSlider() {
             currentSlide = index;
         }
 
-        // Ganti gambar latar hero slider
-        heroSlider.style.backgroundImage = `url('${sliderImages[currentSlide]}')`;
+        // 2. UBAH EFEK TRANSISI JADI CROSSFADE & ZOOM HALUS
+        heroSlider.style.setProperty('--hero-opacity', '0.15');
+        heroSlider.style.setProperty('--hero-scale', '1.04');
+
+        setTimeout(() => {
+            heroSlider.style.setProperty('--hero-bg', `url('${sliderImages[currentSlide]}')`);
+            heroSlider.style.setProperty('--hero-opacity', '1');
+            heroSlider.style.setProperty('--hero-scale', '1');
+        }, 350);
 
         // Update indikator titik (dots)
         dots.forEach((dot, idx) => {
@@ -57,6 +63,7 @@ function initHeroSlider() {
             }
         });
     }
+
     function startAutoSlide() {
         stopAutoSlide();
         slideTimer = setInterval(() => {

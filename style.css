@@ -67,17 +67,30 @@ nav ul li a:hover {
     align-items: center;
     justify-content: space-between;
     padding: 0 40px;
-    background-image: url('foto_fasilitas/Contoh_masjid.jpg');
-    background-size: cover;
-    background-position: center;
-    transition: background-image 0.6s ease-in-out;
+    overflow: hidden;
     color: white;
+    background-color: #0D5466;
 }
 
+/* Layer Foto Latar (fade & zoom) */
+.hero-slider::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: var(--hero-bg, url('Foto_FasilitasMasjid/Masjid_View.jpeg'));
+    background-size: cover;
+    background-position: center;
+    opacity: var(--hero-opacity, 1);
+    transform: scale(var(--hero-scale, 1));
+    transition: opacity 0.65s ease-in-out, transform 4s ease-out;
+    z-index: 0;
+}
+
+/* Layer Gradasi Gelap di Atas Foto */
 .hero-slider::before {
     content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
+    inset: 0;
     background: linear-gradient(180deg, rgba(13, 84, 102, 0.6) 0%, rgba(0, 0, 0, 0.7) 100%);
     z-index: 1;
 }
@@ -242,57 +255,87 @@ nav ul li a:hover {
     color: var(--primary-teal);
 }
 
-/* Jadwal Sholat Statis */
-.jadwal-row {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
+/* Section Jadwal Sholat */
+.jadwal-section {
+    padding: 60px 20px; 
+    background-color: #FFFCED;
 }
 
-.jadwal-header {
+.jadwal-layout {
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
+    justify-content: space-between;
+    gap: 40px;
 }
 
-.info-lokasi h4 {
-    color: var(--primary-teal);
-    margin-bottom: 4px;
-}
-
-.info-lokasi p {
-    color: #6B7280;
-    font-size: 13px;
-}
-
-.jadwal-card {
+.jadwal-info {
     flex: 1;
-    background-color: #F9FAFB;
-    padding: 18px 10px;
-    border-radius: 12px;
-    text-align: center;
-    border: 1px solid #E5E7EB;
+    max-width: 380px;
+    text-align: left;
 }
 
-.jadwal-card.active {
-    background: linear-gradient(135deg, var(--accent-gold), #d49533);
-    color: white;
-    border: none;
-    box-shadow: 0 6px 18px rgba(188, 131, 42, 0.35);
-}
-
-.jadwal-card span {
-    font-size: 12px;
-    display: block;
-    margin-bottom: 6px;
-    font-weight: 600;
-}
-
-.jadwal-card strong {
-    font-size: 20px;
+.jadwal-info .badge-waktu {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
     font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #BC832A; /* Warm Gold */
+    margin-bottom: 8px;
+}
+
+.jadwal-info h2 {
+    font-family: 'Playfair Display', serif;
+    color: #0D5466; /* Deep Teal */
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin-bottom: 12px;
+}
+
+.jadwal-info p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: #4A5568;
+    font-size: 0.95rem;
+    line-height: 1.6;
+}
+
+.sihat-widget-wrapper {
+    flex: 1.8;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 12px;
+    border: 1px solid rgba(13, 84, 102, 0.15);
+    border-top: 5px solid #BC832A; /* Warm Gold */
+    box-shadow: 0 10px 30px rgba(13, 84, 102, 0.08);
+    overflow: hidden;
+}
+
+@media (max-width: 850px) {
+    .jadwal-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 24px;
+    }
+
+    .jadwal-info {
+        max-width: 100%;
+        text-align: center;
+    }
+}
+
+@media (max-width: 600px) {
+    .sihat-widget-wrapper {
+        padding: 6px;
+    }
+    
+    .sihat-widget-wrapper iframe {
+        height: 240px !important;
+    }
 }
 
 .quran-quote-section {
@@ -305,11 +348,21 @@ nav ul li a:hover {
     overflow: hidden;
 }
 
-.quote-overlay {
-    background: linear-gradient(135deg, rgba(13, 84, 102, 0.85), rgba(0, 0, 0, 0.75));
-    padding: 60px 30px;
+.quote-banner {
+    position: relative;
+    background-image: linear-gradient(rgba(13, 84, 102, 0.82), rgba(13, 84, 102, 0.88)), 
+                      url('Foto_FasilitasMasjid/Masjid_View2.jpeg');
+    background-size: cover;
+    background-position: center;
+    padding: 70px 20px;
     text-align: center;
-    color: white;
+    color: #FFFCED;
+}
+
+.quote-overlay {
+    max-width: 850px;
+    margin: 0 auto;
+    background: transparent;
 }
 
 .quote-icon {
@@ -335,70 +388,223 @@ nav ul li a:hover {
     text-transform: uppercase;
 }
 
-/* Bento Grid Layout Fasilitas */
-.bento-grid {
+/* Section Fasilitas Masjid */
+.fasilitas-section {
+    padding: 70px 20px;
+    background-color: #FFFCED; /* Cream */
+}
+
+.fasilitas-container {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.fasilitas-grid {
     display: grid;
-    grid-template-columns: 2fr 1fr;
-    grid-template-rows: repeat(2, 160px);
-    gap: 15px;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    align-items: stretch;
 }
 
-.bento-item {
-    position: relative;
-    border-radius: 14px;
-    overflow: hidden;
-    border: 1px solid rgba(13, 84, 102, 0.1);
+/* Slot 1: Judul & Subjudul di Kiri Atas */
+.fasilitas-header-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-right: 16px;
 }
 
-.bento-item.main-item {
-    grid-row: span 2;
-}
-
-.bento-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
-}
-
-.bento-item:hover img {
-    transform: none;
-}
-
-.bento-overlay {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    padding: 16px;
-    background: linear-gradient(0deg, rgba(0, 0, 0, 0.8) 0%, rgba(0, 0, 0, 0) 100%);
-    color: white;
-}
-
-.bento-overlay h4 {
+.fasilitas-header-card h2 {
     font-family: 'Playfair Display', serif;
-    font-size: 16px;
-    margin-bottom: 4px;
+    font-size: 2.8rem;
+    line-height: 1.15;
+    color: #0D5466; /* Deep Teal */
+    margin-bottom: 16px;
 }
 
-.bento-overlay p {
-    font-size: 12px;
+.fasilitas-header-card p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: #0D5466;
     opacity: 0.85;
 }
 
-/* Peta */
-.map-wrapper {
-    width: 100%;
-    border-radius: 12px;
+.facility-card {
+    position: relative;
+    height: 290px;
+    border-radius: 16px;
     overflow: hidden;
-    border: 1px solid #E5E7EB;
+    box-shadow: 0 10px 24px rgba(13, 84, 102, 0.14);
 }
 
-footer {
-    text-align: center;
-    padding: 20px;
-    color: var(--primary-teal);
-    font-size: 13px;
+.facility-img {
+    width: 100%;
+    height: 100%;
+}
+
+.facility-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+
+.facility-caption {
+    position: absolute;
+    inset: 0;
+    padding: 20px 18px;
+    display: flex;
+    align-items: flex-end; /* Teks rata bawah */
+    background: linear-gradient(
+        to top,
+        rgba(13, 84, 102, 0.92) 0%,
+        rgba(13, 84, 102, 0.45) 35%,
+        transparent 65%
+    );
+    z-index: 2;
+}
+
+.facility-caption p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.92rem;
+    line-height: 1.45;
+    color: #ffffff;
+    font-weight: 500;
+    margin: 0;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.4);
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 900px) {
+    .fasilitas-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .fasilitas-header-card {
+        grid-column: span 2;
+        text-align: center;
+        padding-right: 0;
+        margin-bottom: 10px;
+    }
+}
+
+@media (max-width: 600px) {
+    .fasilitas-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .fasilitas-header-card {
+        grid-column: span 1;
+    }
+
+    .fasilitas-header-card h2 {
+        font-size: 2.2rem;
+    }
+}
+
+/* Section Lokasi Masjid (2 Kolom & Background Deep Teal) */
+.lokasi-section {
+    padding: 70px 20px;
+    background-color: #0D5466; /* Deep Teal */
+    color: #FFFCED; /* Cream */
+}
+
+.lokasi-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+}
+
+/* Kolom Kiri: Teks Judul & Subjudul */
+.lokasi-info {
+    flex: 1;
+    max-width: 420px;
+    text-align: left;
+}
+
+.lokasi-info .badge-lokasi {
+    display: inline-block;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: #BC832A; /* Warm Gold */
+    margin-bottom: 10px;
+}
+
+.lokasi-info h2 {
+    font-family: 'Playfair Display', serif;
+    color: #FFFCED; /* Cream */
+    font-size: 2.3rem;
+    line-height: 1.2;
+    margin-bottom: 16px;
+}
+
+.lokasi-info p {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    color: rgba(255, 252, 237, 0.88);
+    font-size: 0.96rem;
+    line-height: 1.65;
+    margin-bottom: 24px;
+}
+
+.btn-maps-lokasi {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px;
+    background-color: #BC832A; /* Warm Gold */
+    color: #ffffff;
+    text-decoration: none;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 10px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-maps-lokasi:hover {
+    background-color: #a36f20;
+}
+
+/* Kolom Kanan: Kartu Peta */
+.lokasi-map-wrapper {
+    flex: 1.6;
+    width: 100%;
+    background-color: #ffffff;
+    border-radius: 16px;
+    padding: 10px;
+    border-top: 5px solid #BC832A; /* Aksen Warm Gold */
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+}
+
+.lokasi-map-wrapper iframe {
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: 10px;
+    display: block;
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 850px) {
+    .lokasi-layout {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+    }
+
+    .lokasi-info {
+        max-width: 100%;
+        text-align: center;
+    }
 }
 
 /* ========================================================
@@ -1036,5 +1242,266 @@ footer {
 
     .jadwal-row {
         grid-template-columns: 1fr;
+    }
+}
+
+/* Section Sejarah & Profil Masjid */
+.profil-section {
+    padding: 70px 20px;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(13, 84, 102, 0.08);
+    border-bottom: 1px solid rgba(13, 84, 102, 0.08);
+}
+
+.profil-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    align-items: center;
+    gap: 50px;
+}
+
+.profil-content h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: #0D5466; /* Deep Teal */
+    line-height: 1.25;
+    margin-bottom: 18px;
+}
+
+.profil-text {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.96rem;
+    line-height: 1.75;
+    color: #4A5568;
+    margin-bottom: 16px;
+    text-align: justify;
+}
+
+.profil-text strong {
+    color: #0D5466;
+}
+
+/* Kotak Sorotan Fakta */
+.profil-highlights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 24px;
+}
+
+.highlight-box {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    background-color: #FFFCED; /* Cream */
+    padding: 16px;
+    border-radius: 12px;
+    border-left: 4px solid #BC832A; /* Warm Gold */
+    box-shadow: 0 4px 12px rgba(13, 84, 102, 0.05);
+}
+
+.highlight-box i {
+    font-size: 1.3rem;
+    color: #0D5466;
+    margin-top: 2px;
+}
+
+.highlight-box h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: #0D5466;
+    margin: 0 0 4px 0;
+}
+
+.highlight-box span {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.82rem;
+    color: #555;
+    line-height: 1.4;
+    display: block;
+}
+
+/* Kartu Foto Prasasti di Kanan */
+.prasasti-card {
+    background-color: #FFFCED;
+    border-radius: 16px;
+    padding: 14px;
+    border: 1px solid rgba(13, 84, 102, 0.15);
+    box-shadow: 0 12px 30px rgba(13, 84, 102, 0.1);
+}
+
+.prasasti-card img {
+    width: 100%;
+    height: auto;
+    max-height: 360px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+.prasasti-caption {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 4px 6px;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.84rem;
+    color: #0D5466;
+    font-weight: 500;
+}
+
+.prasasti-caption i {
+    color: #BC832A;
+    font-size: 1rem;
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 900px) {
+    .profil-container {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+
+    .profil-text {
+        text-align: left;
+    }
+}
+
+@media (max-width: 550px) {
+    .profil-highlights {
+        grid-template-columns: 1fr;
+    }
+
+    .profil-content h2 {
+        font-size: 1.8rem;
+    }
+}
+
+/* Footer & Kontak */
+.site-footer {
+    background-color: #0D5466; /* Deep Teal */
+    color: #FFFCED; /* Cream */
+    padding: 60px 20px 20px 20px;
+    border-top: 5px solid #BC832A; /* Warm Gold */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.3fr;
+    gap: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255, 252, 237, 0.15);
+}
+
+.footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.6rem;
+    color: #FFFCED;
+    margin-bottom: 14px;
+}
+
+.footer-desc {
+    font-size: 0.92rem;
+    line-height: 1.6;
+    color: rgba(255, 252, 237, 0.85);
+    margin-bottom: 18px;
+}
+
+.footer-address {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.9rem;
+    color: #FFFCED;
+}
+
+.footer-address i {
+    color: #BC832A; /* Warm Gold */
+    margin-top: 4px;
+}
+
+.footer-col h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    color: #BC832A; /* Warm Gold */
+    margin-bottom: 16px;
+}
+
+.footer-links,
+.footer-contact {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: rgba(255, 252, 237, 0.85);
+    text-decoration: none;
+    font-size: 0.92rem;
+    transition: color 0.2s ease, padding-left 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #BC832A;
+    padding-left: 4px;
+}
+
+.footer-contact li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.92rem;
+    color: rgba(255, 252, 237, 0.9);
+}
+
+.footer-contact i {
+    color: #BC832A;
+    width: 16px;
+    text-align: center;
+}
+
+.btn-wa-footer {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    padding: 10px 18px;
+    background-color: #BC832A; /* Warm Gold */
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-wa-footer:hover {
+    background-color: #a36f20;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 20px auto 0 auto;
+    text-align: center;
+    font-size: 0.85rem;
+    color: rgba(255, 252, 237, 0.7);
+}
+
+/* Responsif Tablet & HP */
+@media (max-width: 850px) {
+    .footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
     }
 }
