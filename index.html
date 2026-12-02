@@ -9,9 +9,35 @@
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
     <!-- Ikon dari Font Awesome versi 6.4.0 CDN (Content Delivery Network)-->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Font Arab untuk fitur dzikir -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
+
+    <!-- Tombol buka/tutup sidebar kiri -->
+    <button type="button" class="side-toggle" id="sideToggle" aria-label="Buka menu samping" aria-expanded="false">
+        <i class="fa-solid fa-bars"></i>
+    </button>
+    <div class="side-overlay" id="sideOverlay"></div>
+
+    <!-- Sidebar kiri (bisa dibuka & ditutup) -->
+    <aside class="sidebar" id="sidebar" aria-hidden="true">
+        <div class="sidebar-head">
+            <span class="sidebar-title">Menu Masjid</span>
+            <button type="button" class="sidebar-close" id="sideClose" aria-label="Tutup menu samping"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <ul class="sidebar-list">
+            <li><a href="#beranda"><i class="fa-solid fa-house"></i><span>Beranda</span></a></li>
+            <li><a href="#jadwal"><i class="fa-solid fa-clock"></i><span>Jadwal Sholat</span></a></li>
+            <li><a href="#kiblat"><i class="fa-solid fa-compass"></i><span>Arah Kiblat</span></a></li>
+            <li><a href="#dzikir"><i class="fa-solid fa-hands-praying"></i><span>Dzikir</span></a></li>
+            <li><a href="#lokasi"><i class="fa-solid fa-location-dot"></i><span>Lokasi</span></a></li>
+            <li><a href="#fasilitas"><i class="fa-solid fa-building-columns"></i><span>Fasilitas</span></a></li>
+            <li><a href="#sejarah"><i class="fa-solid fa-book-open"></i><span>Sejarah</span></a></li>
+            <li><a href="#kontak"><i class="fa-solid fa-phone"></i><span>Kontak</span></a></li>
+        </ul>
+    </aside>
 
     <!-- Navigasi bar -->
     <nav>
@@ -320,6 +346,22 @@
                 </div>
             </div>
         </div>
+
+        <!-- Section Dzikir -->
+        <section id="dzikir" class="dzikir-section">
+            <div class="dzikir-wrap">
+                <div class="dzikir-head">
+                    <span class="badge-dzikir">Amalan Harian</span>
+                    <h2>Dzikir Setelah Sholat</h2>
+                    <p>Ketuk tombol +1 untuk menghitung. Hitungan tersimpan di perangkat Anda untuk hari ini.</p>
+                </div>
+                <div class="dzikir-grid" id="dzikirGrid"></div>
+                <div class="dzikir-foot">
+                    <span>Total dzikir hari ini: <strong id="dzTotal">0</strong></span>
+                    <button type="button" class="dz-resetall" id="dzResetAll">Reset Semua</button>
+                </div>
+            </div>
+        </section>
 
         <!-- Section Lokasi Masjid (Layout 2 Kolom & Latar Deep Teal) -->
         <section id="lokasi" class="lokasi-section">
