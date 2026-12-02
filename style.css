@@ -1505,3 +1505,230 @@ nav ul li a:hover {
         gap: 30px;
     }
 }
+
+/* =========================================================
+   TAMBAHAN: Sidebar kiri (buka/tutup)
+   ========================================================= */
+.side-toggle {
+    position: fixed;
+    top: 80px;
+    left: 14px;
+    z-index: 1050;
+    width: 44px;
+    height: 44px;
+    border: 0;
+    border-radius: 50%;
+    background: #ffffff;
+    color: #000000;
+    font-size: 18px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    transition: transform 0.2s, background 0.2s;
+}
+.side-toggle:hover { transform: scale(1.08); background: #f1f1f1; }
+
+.side-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s, visibility 0.3s;
+    z-index: 1090;
+}
+body.sidebar-open .side-overlay { opacity: 1; visibility: visible; }
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 270px;
+    max-width: 82vw;
+    background: #ffffff;
+    z-index: 1100;
+    padding: 12px 10px;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    box-shadow: 6px 0 24px rgba(0, 0, 0, 0.25);
+}
+body.sidebar-open .sidebar { transform: translateX(0); }
+
+.sidebar-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 10px 14px;
+    border-bottom: 1px solid #e5e7eb;
+    margin-bottom: 8px;
+}
+.sidebar-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: var(--primary-teal);
+}
+.sidebar-close {
+    border: 0;
+    background: none;
+    color: #000000;
+    font-size: 20px;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+.sidebar-close:hover { background: #eeeeee; }
+
+.sidebar-list { list-style: none; }
+.sidebar-list a {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 11px 14px;
+    border-radius: 10px;
+    color: #000000;
+    text-decoration: none;
+    font-size: 0.92rem;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+.sidebar-list a i {
+    width: 22px;
+    text-align: center;
+    font-size: 1.05rem;
+    color: #000000; /* ikon hitam */
+}
+.sidebar-list a:hover { background: #f1f1f1; }
+.sidebar-list a.active { background: #e8eef0; font-weight: 700; }
+
+/* =========================================================
+   TAMBAHAN: Efek zoom gambar saat kursor diarahkan
+   ========================================================= */
+.facility-img img,
+.prasasti-card img {
+    transition: transform 0.45s ease;
+}
+.facility-card:hover .facility-img img { transform: scale(1.1); }
+.prasasti-card { overflow: hidden; }
+.prasasti-card:hover img { transform: scale(1.06); }
+
+/* =========================================================
+   TAMBAHAN: Fitur Dzikir
+   ========================================================= */
+.dzikir-section { padding: 70px 20px; background-color: var(--bg-cream); }
+.dzikir-wrap { max-width: 1200px; margin: 0 auto; }
+.dzikir-head { text-align: center; margin-bottom: 36px; }
+.badge-dzikir {
+    display: inline-block;
+    background: rgba(188, 131, 42, 0.15);
+    color: var(--accent-gold);
+    font-weight: 700;
+    font-size: 0.78rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 6px 14px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+}
+.dzikir-head h2 { font-size: 2.3rem; color: var(--primary-teal); margin-bottom: 10px; }
+.dzikir-head p { color: var(--primary-teal); opacity: 0.85; font-size: 0.96rem; }
+
+.dzikir-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+.dz-card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 22px 20px;
+    text-align: center;
+    border: 1px solid rgba(13, 84, 102, 0.12);
+    box-shadow: 0 10px 24px rgba(13, 84, 102, 0.1);
+}
+.dz-title {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-size: 1.15rem;
+    color: var(--primary-teal);
+}
+.dz-num {
+    background: var(--primary-teal);
+    color: #fff;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-size: 0.8rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+.dz-cap { font-size: 0.8rem; color: #6b7280; margin-top: 2px; }
+.dz-arab { font-family: 'Amiri', serif; font-size: 1.9rem; line-height: 1.9; direction: rtl; color: var(--text-dark); margin-top: 10px; }
+.dz-latin { font-style: italic; font-size: 0.88rem; color: var(--primary-teal); }
+.dz-arti { font-size: 0.82rem; color: #6b7280; margin-top: 2px; }
+.dz-bar { height: 8px; background: #e5e7eb; border-radius: 8px; overflow: hidden; margin: 16px 0 8px; }
+.dz-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary-teal), #1b8aa3); transition: width 0.25s; }
+.dz-fill.done { background: linear-gradient(90deg, var(--accent-gold), #e0a63c); }
+.dz-count { font-weight: 700; font-size: 1.2rem; color: var(--text-dark); }
+.dz-tap {
+    display: block;
+    margin: 10px auto 4px;
+    width: 84px;
+    height: 84px;
+    border: 0;
+    border-radius: 50%;
+    background: var(--primary-teal);
+    color: #fff;
+    font: 700 1.6rem 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    box-shadow: 0 5px 0 #08394a;
+}
+.dz-tap:active { transform: translateY(4px); box-shadow: 0 1px 0 #08394a; }
+.dz-reset { border: 0; background: none; color: #6b7280; font-size: 0.8rem; text-decoration: underline; cursor: pointer; }
+.dzikir-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 26px;
+    color: var(--primary-teal);
+    font-size: 0.95rem;
+}
+.dz-resetall {
+    border: 1px solid var(--primary-teal);
+    background: transparent;
+    color: var(--primary-teal);
+    padding: 8px 18px;
+    border-radius: 20px;
+    font-weight: 600;
+    cursor: pointer;
+}
+.dz-resetall:hover { background: var(--primary-teal); color: #fff; }
+.dz-toast {
+    position: fixed;
+    bottom: 24px;
+    right: 20px;
+    background: var(--primary-teal);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    max-width: 320px;
+    transform: translateY(90px);
+    opacity: 0;
+    transition: 0.35s;
+    z-index: 1200;
+}
+.dz-toast.show { transform: none; opacity: 1; }
+
+@media (max-width: 900px) { .dzikir-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px) {
+    .dzikir-grid { grid-template-columns: 1fr; }
+    .dzikir-head h2 { font-size: 1.8rem; }
+    .side-toggle { top: 72px; left: 10px; }
+}
